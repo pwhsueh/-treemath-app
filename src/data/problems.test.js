@@ -47,30 +47,83 @@ describe('PROBLEMS data', () => {
   })
 
   test('linear-both formula: answer === totalLength / spacing + 1', () => {
-    PROBLEMS.filter(p => p.type === 'linear-both').forEach(p => {
+    PROBLEMS.filter(p => p.type === 'linear-both' && !p.variant).forEach(p => {
       const { length, spacing } = p.animationParams
       expect(p.answer).toBe(length / spacing + 1)
     })
   })
 
   test('linear-one formula: answer === totalLength / spacing', () => {
-    PROBLEMS.filter(p => p.type === 'linear-one').forEach(p => {
+    PROBLEMS.filter(p => p.type === 'linear-one' && !p.variant).forEach(p => {
       const { length, spacing } = p.animationParams
       expect(p.answer).toBe(length / spacing)
     })
   })
 
   test('linear-none formula: answer === totalLength / spacing - 1', () => {
-    PROBLEMS.filter(p => p.type === 'linear-none').forEach(p => {
+    PROBLEMS.filter(p => p.type === 'linear-none' && !p.variant).forEach(p => {
       const { length, spacing } = p.animationParams
       expect(p.answer).toBe(length / spacing - 1)
     })
   })
 
   test('circular formula: answer === perimeter / spacing', () => {
-    PROBLEMS.filter(p => p.type === 'circular').forEach(p => {
+    PROBLEMS.filter(p => p.type === 'circular' && !p.variant).forEach(p => {
       const { length, spacing } = p.animationParams
       expect(p.answer).toBe(length / spacing)
+    })
+  })
+})
+
+describe('reverse variant problems', () => {
+  const reverseProblems = PROBLEMS.filter(p => p.variant === 'reverse')
+
+  test('有 12 題 reverse 變形', () => {
+    expect(reverseProblems).toHaveLength(12)
+  })
+
+  test('每題都有 variant、type、answer、explanation 欄位', () => {
+    reverseProblems.forEach(p => {
+      expect(p.variant).toBe('reverse')
+      expect(p.type).toBeDefined()
+      expect(typeof p.answer).toBe('number')
+      expect(p.explanation).toBeTruthy()
+    })
+  })
+
+  test('linear-both reverse：answer === (treeCount - 1) * spacing', () => {
+    const problems = reverseProblems.filter(p => p.type === 'linear-both')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { treeCount, spacing } = p.reverseParams
+      expect(p.answer).toBe((treeCount - 1) * spacing)
+    })
+  })
+
+  test('linear-one reverse：answer === treeCount * spacing', () => {
+    const problems = reverseProblems.filter(p => p.type === 'linear-one')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { treeCount, spacing } = p.reverseParams
+      expect(p.answer).toBe(treeCount * spacing)
+    })
+  })
+
+  test('linear-none reverse：answer === (treeCount + 1) * spacing', () => {
+    const problems = reverseProblems.filter(p => p.type === 'linear-none')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { treeCount, spacing } = p.reverseParams
+      expect(p.answer).toBe((treeCount + 1) * spacing)
+    })
+  })
+
+  test('circular reverse：answer === treeCount * spacing', () => {
+    const problems = reverseProblems.filter(p => p.type === 'circular')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { treeCount, spacing } = p.reverseParams
+      expect(p.answer).toBe(treeCount * spacing)
     })
   })
 })
