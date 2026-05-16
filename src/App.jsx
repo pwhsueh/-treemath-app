@@ -5,7 +5,7 @@ import styles from './App.module.css'
 
 export default function App() {
   const [activePage, setActivePage] = useState('teaching')
-  const [activeLesson, setActiveLesson] = useState(LESSONS[0].id)
+  const [activeLesson, setActiveLesson] = useState(LESSONS[0]?.id ?? null)
 
   function handleNavigate(page, lessonId) {
     setActivePage(page)

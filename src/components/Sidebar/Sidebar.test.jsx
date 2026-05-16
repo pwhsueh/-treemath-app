@@ -5,6 +5,10 @@ import { LESSONS } from '../../data/lessons'
 describe('Sidebar', () => {
   const onNavigate = vi.fn()
 
+  beforeEach(() => {
+    onNavigate.mockClear()
+  })
+
   test('renders all lesson titles', () => {
     render(<Sidebar activePage="teaching" activeLesson="linear-both" lessons={LESSONS} onNavigate={onNavigate} />)
     LESSONS.forEach(lesson => {
