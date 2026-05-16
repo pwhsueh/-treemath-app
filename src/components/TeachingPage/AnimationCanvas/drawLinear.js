@@ -54,10 +54,12 @@ export function drawLinear(ctx, width, height, visibleCount, params) {
     ctx.fillText('間距', (lastX + roadEnd) / 2, roadY + 12)
   }
 
-  // linear-none: extra gap between left endpoint and first tree
+  // linear-none: extra gap on left (endpoint → first tree) and right (last tree → endpoint)
   if (mode === 'linear-none' && actualVisible > 0) {
     const firstX = roadStart + positions[0] * (roadEnd - roadStart)
     ctx.fillText('間距', (roadStart + firstX) / 2, roadY + 12)
+    const lastX = roadStart + positions[actualVisible - 1] * (roadEnd - roadStart)
+    ctx.fillText('間距', (lastX + roadEnd) / 2, roadY + 12)
   }
 
   ctx.font = '24px serif'
