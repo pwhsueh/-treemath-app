@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import Sidebar from './components/Sidebar/Sidebar'
+import TeachingPage from './components/TeachingPage/TeachingPage'
+import PracticePage from './components/PracticePage/PracticePage'
 import { LESSONS } from './data/lessons'
 import styles from './App.module.css'
 
@@ -21,7 +23,11 @@ export default function App() {
         onNavigate={handleNavigate}
       />
       <main className={styles.main}>
-        <p>頁面：{activePage} | 課程：{activeLesson}</p>
+        {activePage === 'teaching' ? (
+          <TeachingPage activeLesson={activeLesson} onLessonChange={(id) => handleNavigate('teaching', id)} />
+        ) : (
+          <PracticePage />
+        )}
       </main>
     </div>
   )
