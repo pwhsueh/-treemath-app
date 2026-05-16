@@ -40,10 +40,24 @@ export function drawLinear(ctx, width, height, visibleCount, params) {
   ctx.textAlign = 'center'
   ctx.textBaseline = 'top'
   const actualVisible = Math.min(visibleCount, positions.length)
+
+  // Draw gap labels between consecutive visible trees
   for (let i = 0; i < actualVisible - 1; i++) {
     const x1 = roadStart + positions[i] * (roadEnd - roadStart)
     const x2 = roadStart + positions[i + 1] * (roadEnd - roadStart)
     ctx.fillText('間距', (x1 + x2) / 2, roadY + 12)
+  }
+
+  // linear-one: extra gap between last tree and right endpoint
+  if (mode === 'linear-one' && actualVisible > 0) {
+    const lastX = roadStart + positions[actualVisible - 1] * (roadEnd - roadStart)
+    ctx.fillText('間距', (lastX + roadEnd) / 2, roadY + 12)
+  }
+
+  // linear-none: extra gap between left endpoint and first tree
+  if (mode === 'linear-none' && actualVisible > 0) {
+    const firstX = roadStart + positions[0] * (roadEnd - roadStart)
+    ctx.fillText('間距', (roadStart + firstX) / 2, roadY + 12)
   }
 
   ctx.font = '24px serif'
