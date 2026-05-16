@@ -19,6 +19,7 @@ function reducer(state, action) {
   switch (action.type) {
     case 'SUBMIT_ANSWER': {
       const current = state.questions[state.currentIndex]
+      if (!current) return state
       const correct = Number(action.answer) === current.answer
       return {
         ...state,
