@@ -1,0 +1,22 @@
+.card {
+  background: linear-gradient(135deg, #e8f5e9, #f1f8e9);
+  border: 2px solid #a5d6a7;
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: bold;
+  color: #558b2f;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+}
+
+.formula {
+  font-size: 20px;
+  font-weight: bold;
+  color: #2e7d32;
+}
