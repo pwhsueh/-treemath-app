@@ -127,3 +127,47 @@ describe('reverse variant problems', () => {
     })
   })
 })
+
+describe('double-side variant problems', () => {
+  const dsProblems = PROBLEMS.filter(p => p.variant === 'double-side')
+
+  test('有 9 題 double-side 變形', () => {
+    expect(dsProblems).toHaveLength(9)
+  })
+
+  test('每題都有 variant、type、answer、explanation 欄位', () => {
+    dsProblems.forEach(p => {
+      expect(p.variant).toBe('double-side')
+      expect(['linear-both', 'linear-one', 'linear-none']).toContain(p.type)
+      expect(typeof p.answer).toBe('number')
+      expect(p.explanation).toBeTruthy()
+    })
+  })
+
+  test('linear-both double-side：answer === ((length/spacing) + 1) * 2', () => {
+    const problems = dsProblems.filter(p => p.type === 'linear-both')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { length, spacing } = p.animationParams
+      expect(p.answer).toBe(((length / spacing) + 1) * 2)
+    })
+  })
+
+  test('linear-one double-side：answer === (length/spacing) * 2', () => {
+    const problems = dsProblems.filter(p => p.type === 'linear-one')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { length, spacing } = p.animationParams
+      expect(p.answer).toBe((length / spacing) * 2)
+    })
+  })
+
+  test('linear-none double-side：answer === ((length/spacing) - 1) * 2', () => {
+    const problems = dsProblems.filter(p => p.type === 'linear-none')
+    expect(problems).toHaveLength(3)
+    problems.forEach(p => {
+      const { length, spacing } = p.animationParams
+      expect(p.answer).toBe(((length / spacing) - 1) * 2)
+    })
+  })
+})

@@ -234,4 +234,81 @@ export const PROBLEMS = [
    reverseParams: { treeCount: 10, spacing: 7 },
    animationParams: { mode: 'circular', treeCount: 10 },
  },
+
+ // --- double-side variant: 道路兩側各種一排 ---
+
+ // linear-both double-side: 總棵數 = ((長 ÷ 距) + 1) × 2
+ {
+   id: 'lb-d-01', type: 'linear-both', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 80 公尺，每隔 10 公尺種一棵樹，兩端都種，道路兩側各種一排，共需幾棵？',
+   options: ['16', '18', '20', '22'],
+   answer: 18,
+   explanation: '單側：80 ÷ 10 = 8 個間隔，兩端都種 → 8 + 1 = 9 棵；兩側合計：9 × 2 = 18 棵',
+   animationParams: { mode: 'linear-both', length: 80, spacing: 10 },
+ },
+ {
+   id: 'lb-d-02', type: 'linear-both', variant: 'double-side', questionType: 'fill',
+   text: '一條路長 60 公尺，每隔 5 公尺種一棵樹，兩端都種，道路兩側各種一排，共需幾棵？',
+   answer: 26,
+   explanation: '單側：60 ÷ 5 = 12 個間隔 → 12 + 1 = 13 棵；兩側合計：13 × 2 = 26 棵',
+   animationParams: { mode: 'linear-both', length: 60, spacing: 5 },
+ },
+ {
+   id: 'lb-d-03', type: 'linear-both', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 56 公尺，每隔 8 公尺種一棵樹，兩端都種，道路兩側各種一排，共需幾棵？',
+   options: ['14', '16', '18', '20'],
+   answer: 16,
+   explanation: '單側：56 ÷ 8 = 7 個間隔 → 7 + 1 = 8 棵；兩側合計：8 × 2 = 16 棵',
+   animationParams: { mode: 'linear-both', length: 56, spacing: 8 },
+ },
+
+ // linear-one double-side: 總棵數 = (長 ÷ 距) × 2
+ {
+   id: 'lo-d-01', type: 'linear-one', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 40 公尺，每隔 8 公尺種一棵樹，只在起點種，道路兩側各種一排，共需幾棵？',
+   options: ['8', '10', '12', '14'],
+   answer: 10,
+   explanation: '單側：40 ÷ 8 = 5 棵；兩側合計：5 × 2 = 10 棵',
+   animationParams: { mode: 'linear-one', length: 40, spacing: 8 },
+ },
+ {
+   id: 'lo-d-02', type: 'linear-one', variant: 'double-side', questionType: 'fill',
+   text: '一條路長 54 公尺，每隔 9 公尺種一棵樹，只在起點種，道路兩側各種一排，共需幾棵？',
+   answer: 12,
+   explanation: '單側：54 ÷ 9 = 6 棵；兩側合計：6 × 2 = 12 棵',
+   animationParams: { mode: 'linear-one', length: 54, spacing: 9 },
+ },
+ {
+   id: 'lo-d-03', type: 'linear-one', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 35 公尺，每隔 5 公尺種一棵樹，只在起點種，道路兩側各種一排，共需幾棵？',
+   options: ['12', '14', '16', '18'],
+   answer: 14,
+   explanation: '單側：35 ÷ 5 = 7 棵；兩側合計：7 × 2 = 14 棵',
+   animationParams: { mode: 'linear-one', length: 35, spacing: 5 },
+ },
+
+ // linear-none double-side: 總棵數 = ((長 ÷ 距) - 1) × 2
+ {
+   id: 'ln-d-01', type: 'linear-none', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 60 公尺，每隔 10 公尺種一棵樹，兩端都不種，道路兩側各種一排，共需幾棵？',
+   options: ['8', '10', '12', '14'],
+   answer: 10,
+   explanation: '單側：60 ÷ 10 = 6 個間隔 → 6 − 1 = 5 棵；兩側合計：5 × 2 = 10 棵',
+   animationParams: { mode: 'linear-none', length: 60, spacing: 10 },
+ },
+ {
+   id: 'ln-d-02', type: 'linear-none', variant: 'double-side', questionType: 'fill',
+   text: '一條路長 72 公尺，每隔 9 公尺種一棵樹，兩端都不種，道路兩側各種一排，共需幾棵？',
+   answer: 14,
+   explanation: '單側：72 ÷ 9 = 8 個間隔 → 8 − 1 = 7 棵；兩側合計：7 × 2 = 14 棵',
+   animationParams: { mode: 'linear-none', length: 72, spacing: 9 },
+ },
+ {
+   id: 'ln-d-03', type: 'linear-none', variant: 'double-side', questionType: 'mcq',
+   text: '一條路長 45 公尺，每隔 5 公尺種一棵樹，兩端都不種，道路兩側各種一排，共需幾棵？',
+   options: ['12', '14', '16', '18'],
+   answer: 16,
+   explanation: '單側：45 ÷ 5 = 9 個間隔 → 9 − 1 = 8 棵；兩側合計：8 × 2 = 16 棵',
+   animationParams: { mode: 'linear-none', length: 45, spacing: 5 },
+ },
 ]
