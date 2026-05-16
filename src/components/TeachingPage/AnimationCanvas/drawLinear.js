@@ -6,6 +6,8 @@ export function drawLinear(ctx, width, height, visibleCount, params) {
   const { treeCount, mode } = params
   ctx.clearRect(0, 0, width, height)
 
+  if (mode === 'linear-both' && treeCount < 2) return
+
   let positions = []
   if (mode === 'linear-both') {
     for (let i = 0; i < treeCount; i++) {

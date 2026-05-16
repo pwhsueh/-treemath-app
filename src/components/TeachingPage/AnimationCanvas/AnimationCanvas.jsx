@@ -20,6 +20,12 @@ export default function AnimationCanvas({ animationParams }) {
   }, [mode, treeCount])
 
   useEffect(() => {
+    return () => {
+      cancelAnimationFrame(rafRef.current)
+    }
+  }, [])
+
+  useEffect(() => {
     const canvas = canvasRef.current
     if (!canvas) return
     const ctx = canvas.getContext('2d')
