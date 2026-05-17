@@ -2,6 +2,7 @@ import { useState } from 'react'
 import styles from './QuestionCard.module.css'
 
 export default function QuestionCard({ problem, onSubmit }) {
+  const unit = problem.unit ?? '棵'
   const [selected, setSelected] = useState(null)
   const [inputValue, setInputValue] = useState('')
   const [error, setError] = useState('')
@@ -32,7 +33,7 @@ export default function QuestionCard({ problem, onSubmit }) {
               className={`${styles.option} ${selected === opt ? styles.selectedOption : ''}`}
               onClick={() => setSelected(opt)}
             >
-              {opt} 棵
+              {opt} {unit}
             </button>
           ))}
         </div>
@@ -45,7 +46,7 @@ export default function QuestionCard({ problem, onSubmit }) {
             className={styles.input}
             value={inputValue}
             onChange={e => { setInputValue(e.target.value); setError('') }}
-            placeholder="輸入棵數"
+            placeholder={`輸入${unit}數`}
           />
           {error && <span className={styles.error}>{error}</span>}
         </div>

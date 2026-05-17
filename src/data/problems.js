@@ -131,7 +131,7 @@ export const PROBLEMS = [
 
  // linear-both reverse: 路長 = (棵數 - 1) × 間距
  {
-   id: 'lb-r-01', type: 'linear-both', variant: 'reverse', questionType: 'mcq',
+   id: 'lb-r-01', type: 'linear-both', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路兩端都種樹，每隔 10 公尺種一棵，共種了 6 棵，這條路長幾公尺？',
    options: ['40', '50', '60', '70'],
    answer: 50,
@@ -140,7 +140,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-both', treeCount: 6 },
  },
  {
-   id: 'lb-r-02', type: 'linear-both', variant: 'reverse', questionType: 'fill',
+   id: 'lb-r-02', type: 'linear-both', variant: 'reverse', unit: '公尺', questionType: 'fill',
    text: '一條路兩端都種樹，每隔 5 公尺種一棵，共種了 9 棵，這條路長幾公尺？',
    answer: 40,
    explanation: '間隔數 = 9 − 1 = 8，路長 = 8 × 5 = 40 公尺',
@@ -148,7 +148,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-both', treeCount: 9 },
  },
  {
-   id: 'lb-r-03', type: 'linear-both', variant: 'reverse', questionType: 'mcq',
+   id: 'lb-r-03', type: 'linear-both', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路兩端都種樹，每隔 8 公尺種一棵，共種了 5 棵，這條路長幾公尺？',
    options: ['24', '32', '40', '48'],
    answer: 32,
@@ -157,7 +157,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-both', treeCount: 5 },
  },
  {
-   id: 'lo-r-01', type: 'linear-one', variant: 'reverse', questionType: 'mcq',
+   id: 'lo-r-01', type: 'linear-one', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路只在起點種樹，每隔 6 公尺種一棵，共種了 7 棵，這條路長幾公尺？',
    options: ['36', '42', '48', '54'],
    answer: 42,
@@ -166,7 +166,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-one', treeCount: 7 },
  },
  {
-   id: 'lo-r-02', type: 'linear-one', variant: 'reverse', questionType: 'fill',
+   id: 'lo-r-02', type: 'linear-one', variant: 'reverse', unit: '公尺', questionType: 'fill',
    text: '一條路只在起點種樹，每隔 9 公尺種一棵，共種了 5 棵，這條路長幾公尺？',
    answer: 45,
    explanation: '棵數 = 間隔數 → 路長 = 5 × 9 = 45 公尺',
@@ -174,7 +174,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-one', treeCount: 5 },
  },
  {
-   id: 'lo-r-03', type: 'linear-one', variant: 'reverse', questionType: 'mcq',
+   id: 'lo-r-03', type: 'linear-one', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路只在起點種樹，每隔 4 公尺種一棵，共種了 8 棵，這條路長幾公尺？',
    options: ['24', '28', '32', '36'],
    answer: 32,
@@ -183,7 +183,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-one', treeCount: 8 },
  },
  {
-   id: 'ln-r-01', type: 'linear-none', variant: 'reverse', questionType: 'mcq',
+   id: 'ln-r-01', type: 'linear-none', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路兩端都不種樹，每隔 10 公尺種一棵，共種了 4 棵，這條路長幾公尺？',
    options: ['40', '50', '60', '70'],
    answer: 50,
@@ -192,7 +192,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-none', treeCount: 4 },
  },
  {
-   id: 'ln-r-02', type: 'linear-none', variant: 'reverse', questionType: 'fill',
+   id: 'ln-r-02', type: 'linear-none', variant: 'reverse', unit: '公尺', questionType: 'fill',
    text: '一條路兩端都不種樹，每隔 7 公尺種一棵，共種了 6 棵，這條路長幾公尺？',
    answer: 49,
    explanation: '間隔數 = 6 + 1 = 7，路長 = 7 × 7 = 49 公尺',
@@ -200,7 +200,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-none', treeCount: 6 },
  },
  {
-   id: 'ln-r-03', type: 'linear-none', variant: 'reverse', questionType: 'mcq',
+   id: 'ln-r-03', type: 'linear-none', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一條路兩端都不種樹，每隔 8 公尺種一棵，共種了 3 棵，這條路長幾公尺？',
    options: ['24', '32', '40', '48'],
    answer: 32,
@@ -209,7 +209,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'linear-none', treeCount: 3 },
  },
  {
-   id: 'ci-r-01', type: 'circular', variant: 'reverse', questionType: 'mcq',
+   id: 'ci-r-01', type: 'circular', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一個圓形廣場種了 8 棵樹，每棵間距 5 公尺，廣場的周長是幾公尺？',
    options: ['35', '40', '45', '50'],
    answer: 40,
@@ -218,7 +218,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'circular', treeCount: 8 },
  },
  {
-   id: 'ci-r-02', type: 'circular', variant: 'reverse', questionType: 'fill',
+   id: 'ci-r-02', type: 'circular', variant: 'reverse', unit: '公尺', questionType: 'fill',
    text: '一個圓形花壇種了 6 棵樹，每棵間距 9 公尺，花壇的周長是幾公尺？',
    answer: 54,
    explanation: '周長 = 棵數 × 間距 = 6 × 9 = 54 公尺',
@@ -226,7 +226,7 @@ export const PROBLEMS = [
    animationParams: { mode: 'circular', treeCount: 6 },
  },
  {
-   id: 'ci-r-03', type: 'circular', variant: 'reverse', questionType: 'mcq',
+   id: 'ci-r-03', type: 'circular', variant: 'reverse', unit: '公尺', questionType: 'mcq',
    text: '一個圓形跑道種了 10 棵樹，每棵間距 7 公尺，跑道的周長是幾公尺？',
    options: ['60', '70', '80', '90'],
    answer: 70,
